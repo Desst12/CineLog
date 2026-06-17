@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineLog - Tu catálogo personal de películas y series" />
+  <title>CineLog 🎬 Catálogo Personal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================================================
+       ENCABEZADO PRINCIPAL
+       Contiene el logotipo, subtítulo y estadísticas rápidas
+  =================================================== -->
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__brand">
+        <span class="header__logo">🎬</span>
+        <div>
+          <h1 class="header__title">CineLog</h1>
+          <p class="header__sub">Tu catálogo personal de cine y series</p>
+        </div>
+      </div>
+
+      <!-- Estadísticas en tiempo real -->
+      <div class="stats" role="region" aria-label="Estadísticas del catálogo">
+        <div class="stats__item">
+          <span class="stats__number" id="totalPeliculas">0</span>
+          <span class="stats__label">Títulos</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" id="totalVistas">0</span>
+          <span class="stats__label">Vistas</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" id="totalPendientes">0</span>
+          <span class="stats__label">Pendientes</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" id="promedioCalif">—</span>
+          <span class="stats__label">Promedio ★</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================
+       CONTENIDO PRINCIPAL
+  =================================================== -->
+  <main class="main">
+
+    <!-- -----------------------------------------------
+         SECCIÓN: FORMULARIO DE REGISTRO
+         Permite agregar o editar una película/serie
+    ----------------------------------------------- -->
+    <section class="card form-section" aria-labelledby="formTitulo">
+      <h2 class="card__title" id="formTitulo">
+        <span id="formTituloTexto">➕ Agregar Título</span>
+      </h2>
+
+      <!-- El formulario usa atributos novalidate para hacer la validación desde JS -->
+      <form id="formulario" novalidate aria-label="Formulario de registro de película o serie">
+
+        <div class="form-grid">
+
+          <!-- Título -->
+          <div class="form-group form-group--wide">
+            <label for="inputTitulo">Título <span class="requerido">*</span></label>
+            <input
+              type="text"
+              id="inputTitulo"
+              name="titulo"
+              placeholder="Ej. Interstellar"
+              maxlength="100"
+              autocomplete="off"
+            />
+            <span class="form-error" id="errorTitulo" role="alert"></span>
+          </div>
+
+          <!-- Género -->
+          <div class="form-group">
+            <label for="inputGenero">Género <span class="requerido">*</span></label>
+            <select id="inputGenero" name="genero">
+              <option value="">— Selecciona —</option>
+              <option value="Acción">Acción</option>
+              <option value="Animación">Animación</option>
+              <option value="Ciencia Ficción">Ciencia Ficción</option>
+              <option value="Comedia">Comedia</option>
+              <option value="Drama">Drama</option>
+              <option value="Documental">Documental</option>
+              <option value="Terror">Terror</option>
+              <option value="Romance">Romance</option>
+              <option value="Suspenso">Suspenso</option>
+              <option value="Fantasía">Fantasía</option>
+            </select>
+            <span class="form-error" id="errorGenero" role="alert"></span>
+          </div>
+
+          <!-- Año -->
+          <div class="form-group">
+            <label for="inputAnio">Año <span class="requerido">*</span></label>
+            <input
+              type="number"
+              id="inputAnio"
+              name="anio"
+              placeholder="2024"
+              min="1888"
+              max="2030"
+            />
+            <span class="form-error" id="errorAnio" role="alert"></span>
+          </div>
+
+          <!-- Tipo -->
+          <div class="form-group">
+            <label for="inputTipo">Tipo <span class="requerido">*</span></label>
+            <select id="inputTipo" name="tipo">
+              <option value="">— Selecciona —</option>
+              <option value="Película">Película</option>
+              <option value="Serie">Serie</option>
+              <option value="Miniserie">Miniserie</option>
+              <option value="Documental">Documental</option>
+            </select>
+            <span class="form-error" id="errorTipo" role="alert"></span>
+          </div>
+
+          <!-- Estado -->
+          <div class="form-group">
+            <label for="inputEstado">Estado</label>
+            <select id="inputEstado" name="estado">
+              <option value="Pendiente">Pendiente</option>
+              <option value="Vista">Vista</option>
+              <option value="En progreso">En progreso</option>
+            </select>
+          </div>
+
+          <!-- Calificación -->
+          <div class="form-group">
+            <label for="inputCalificacion">Calificación (1-10)</label>
+            <input
+              type="number"
+              id="inputCalificacion"
+              name="calificacion"
+              placeholder="8"
+              min="1"
+              max="10"
+            />
+            <span class="form-error" id="errorCalif" role="alert"></span>
+          </div>
+
+          <!-- Notas -->
+          <div class="form-group form-group--wide">
+            <label for="inputNotas">Notas personales</label>
+            <textarea
+              id="inputNotas"
+              name="notas"
+              rows="2"
+              placeholder="Opinión, dónde verla, con quién la viste..."
+              maxlength="300"
+            ></textarea>
+          </div>
+
+        </div><!-- /.form-grid -->
+
+        <!-- Botones de acción del formulario -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary" id="btnGuardar">
+            💾 Guardar
+          </button>
+          <button type="button" class="btn btn--ghost" id="btnCancelar">
+            ✖ Cancelar
+          </button>
+        </div>
+
+      </form>
+    </section><!-- /.form-section -->
+
+
+    <!-- -----------------------------------------------
+         SECCIÓN: FILTROS Y BÚSQUEDA
+    ----------------------------------------------- -->
+    <section class="card filters-section" aria-label="Búsqueda y filtros">
+      <div class="filters-bar">
+
+        <!-- Búsqueda por texto -->
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="inputBusqueda"
+            placeholder="Buscar por título..."
+            aria-label="Buscar título"
+          />
+        </div>
+
+        <!-- Filtro por género -->
+        <select id="filtroGenero" aria-label="Filtrar por género">
+          <option value="">Todos los géneros</option>
+          <option value="Acción">Acción</option>
+          <option value="Animación">Animación</option>
+          <option value="Ciencia Ficción">Ciencia Ficción</option>
+          <option value="Comedia">Comedia</option>
+          <option value="Drama">Drama</option>
+          <option value="Documental">Documental</option>
+          <option value="Terror">Terror</option>
+          <option value="Romance">Romance</option>
+          <option value="Suspenso">Suspenso</option>
+          <option value="Fantasía">Fantasía</option>
+        </select>
+
+        <!-- Filtro por estado -->
+        <select id="filtroEstado" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option value="Vista">Vista</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En progreso">En progreso</option>
+        </select>
+
+        <!-- Botón para exportar JSON -->
+        <button class="btn btn--outline" id="btnExportar" title="Exportar catálogo como JSON">
+          📤 Exportar JSON
+        </button>
+
+        <!-- Botón para importar JSON -->
+        <button class="btn btn--outline" id="btnImportar" title="Importar catálogo desde JSON">
+          📥 Importar JSON
+        </button>
+        <!-- Input oculto para importar archivo -->
+        <input type="file" id="inputArchivoJSON" accept=".json" hidden />
+
+      </div>
+    </section><!-- /.filters-section -->
+
+
+    <!-- -----------------------------------------------
+         SECCIÓN: TABLA DEL CATÁLOGO
+         Se rellena dinámicamente desde JavaScript
+    ----------------------------------------------- -->
+    <section class="card catalog-section" aria-label="Catálogo de películas y series">
+
+      <!-- Contador de resultados visibles -->
+      <p class="catalog-count" id="catalogCount">0 títulos encontrados</p>
+
+      <!-- Tabla principal -->
+      <div class="table-wrap" role="region" aria-label="Tabla del catálogo" tabindex="0">
+        <table class="tabla-catalogo" id="tablaCatalogo">
+          <thead>
+            <tr>
+              <th scope="col">Título</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Género</th>
+              <th scope="col">Año</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Calif.</th>
+              <th scope="col">Notas</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <!-- El <tbody> es generado dinámicamente por renderCatalogo() en app.js -->
+          <tbody id="cuerpoTabla">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mensaje cuando el catálogo está vacío -->
+      <div class="empty-state" id="estadoVacio" hidden>
+        <span class="empty-state__icon">🎞️</span>
+        <p>Tu catálogo está vacío.</p>
+        <p>¡Agrega tu primera película o serie usando el formulario de arriba!</p>
+      </div>
+
+    </section><!-- /.catalog-section -->
+
+  </main><!-- /.main -->
+
+
+  <!-- ===================================================
+       MODAL DE CONFIRMACIÓN DE ELIMINACIÓN
+  =================================================== -->
+  <div class="modal-overlay" id="modalEliminar" role="dialog" aria-modal="true"
+       aria-labelledby="modalTitulo" hidden>
+    <div class="modal">
+      <h3 class="modal__title" id="modalTitulo">🗑️ Eliminar título</h3>
+      <p class="modal__body" id="modalMensaje">¿Estás seguro de que deseas eliminar este título?</p>
+      <div class="modal__actions">
+        <button class="btn btn--danger" id="btnConfirmarEliminar">Sí, eliminar</button>
+        <button class="btn btn--ghost" id="btnCancelarEliminar">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================
+       NOTIFICACIÓN TOAST
+       Aparece brevemente para confirmar acciones
+  =================================================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ===================================================
+       PIE DE PÁGINA
+  =================================================== -->
+  <footer class="footer">
+    <p>CineLog &copy; 2025 · Datos guardados en tu navegador (localStorage)</p>
+  </footer>
+
+
+  <!-- El script se carga al final del body para asegurar que el DOM esté listo -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
